@@ -3,7 +3,7 @@
 (function () {
   // ✏️ 수정 포인트: 메뉴와 연결할 구역. 키는 메뉴 링크의 #주소, 값은 그 메뉴로 표시할 구역 id 목록
   const groups = {
-    "#work": ["work", "chaekin", "feely", "onbam", "naesarang", "milliroom"],
+    "#work": ["work", "chaekin", "feely", "onbam", "lastasylum", "milliroom"],
     "#about": ["about"],
     "#contact": ["contact"],
   };
@@ -45,10 +45,10 @@
   });
 })();
 
-// 스크롤 틀 속 영상: 화면에 보일 때만 재생하고, 벗어나면 멈춘다 (데이터·배터리 절약).
-// 한계: 모션 줄이기 설정이면 재생하지 않고 캡처 속 첫 장면만 보여 준다.
+// 스크롤 틀 속 영상·대표 화면 영상: 화면에 보일 때만 재생하고, 벗어나면 멈춘다 (데이터·배터리 절약).
+// 한계: 모션 줄이기 설정이면 재생하지 않고 첫 장면(캡처·poster 이미지)만 보여 준다.
 (() => {
-  const vids = document.querySelectorAll(".scrollshot-video video");
+  const vids = document.querySelectorAll(".scrollshot-video video, .screen video, video.loop-video"); // ✏️ 수정 포인트: 보일 때만 재생할 영상
   if (!vids.length || matchMedia("(prefers-reduced-motion: reduce)").matches || !("IntersectionObserver" in window)) return;
   const io = new IntersectionObserver((entries) => {
     for (const e of entries) e.isIntersecting ? e.target.play().catch(() => {}) : e.target.pause();

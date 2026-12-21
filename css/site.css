@@ -129,6 +129,7 @@ mark.todo { background: none; color: var(--signal); font-weight: 600; }
   display: flex; justify-content: center; align-items: flex-start; padding: var(--s12) var(--gutter) var(--s10); }
 .screen { position: relative; flex: none; border: 1px solid var(--line); background: var(--glass); padding: var(--s1); box-shadow: var(--shadow-far); }
 .screen img { background: var(--night); }
+.screen video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; background: var(--night); } /* 대표 화면 영상 (라스트 어사일럼 영지 스킨) */
 .screen--phone { width: var(--phone); }
 .screen--wide { width: var(--wide); }
 .stage--1 .screen--wide { width: var(--solo); max-width: 100%; }
@@ -179,6 +180,10 @@ mark.todo { background: none; color: var(--signal); font-weight: 600; }
 @keyframes pulse-ring { from { box-shadow: 0 0 0 0 rgba(231, 184, 120, .55); } to { box-shadow: 0 0 0 4.98cqw rgba(231, 184, 120, 0); } }
 .gallery--square { grid-template-columns: repeat(3, 1fr); gap: var(--s3); }
 .gallery--wide { grid-template-columns: repeat(2, 1fr); gap: var(--s3); }
+.gallery--compare { grid-template-columns: 1fr; gap: var(--s6); max-width: 1200px; margin-inline: auto; width: 100%; } /* 기본 vs 내 작업 비교판: 한 줄에 한 장, 크게 */
+.gallery--compare img, .gallery--compare video { display: block; width: 100%; height: auto; }
+.gallery--compare figcaption { padding: var(--s2) var(--s1) var(--s1); }
+.gallery--compare figcaption span { font-size: var(--t2); }
 .gallery--wide figure:only-child { grid-column: 1 / -1; justify-self: center; width: 100%; max-width: 960px; } /* 한 장뿐이면 대표 화면 단독 판과 같은 폭, 가로 가운데 */
 .gallery figure { border: 1px solid var(--line); background: var(--glass); padding: var(--s1); box-shadow: var(--shadow-far); }
 .gallery--square img { aspect-ratio: 1 / 1; object-fit: contain; }
